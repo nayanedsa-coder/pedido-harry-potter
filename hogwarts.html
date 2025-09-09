@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hogwarts Interativo</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: url('https://i.imgur.com/q4k1H3h.jpg') no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+  }
+
+  #mapa {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .item {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  #mensagem {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 25px;
+    background: rgba(0,0,0,0.7);
+    color: gold;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div id="mapa">
+  <!-- Itens colecionáveis -->
+  <img src="https://i.imgur.com/ZG7XktH.png" class="item" id="varinha" style="top: 100px; left: 200px;">
+  <img src="https://i.imgur.com/YoTqZwF.png" class="item" id="capa" style="top: 300px; left: 500px;">
+  <img src="https://i.imgur.com/0dKQZYj.png" class="item" id="carta" style="top: 400px; left: 800px;">
+  
+  <!-- Mensagem final -->
+  <div id="mensagem">Parabéns! Você encontrou todos os itens! Quer namorar comigo? 💖</div>
+</div>
+
+<script>
+  let itens = 0;
+  const totalItens = 3;
+
+  document.querySelectorAll('.item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.style.display = 'none';
+      itens++;
+      if(itens === totalItens){
+        document.getElementById('mensagem').style.display = 'block';
+      }
+    });
+  });
+</script>
+</body>
+</html>
